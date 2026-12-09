@@ -1,0 +1,29 @@
+[
+  {
+    "framework": "IRUI",
+    "presentation": "softbuffer (CPU) window",
+    "idle_cpu_pct": 0.0,
+    "idle_wakeups_per_s": 0.0,
+    "motion_cpu_pct": 0.5325236597466423,
+    "motion_wakeups_per_s": 54.96142315143719,
+    "runs": 3
+  },
+  {
+    "framework": "egui",
+    "presentation": "eframe, glow (OpenGL)",
+    "idle_cpu_pct": 0.0,
+    "idle_wakeups_per_s": 0.0,
+    "motion_cpu_pct": 150.82676826845847,
+    "motion_wakeups_per_s": 4830.284811837781,
+    "runs": 3
+  },
+  {
+    "framework": "Iced",
+    "presentation": "tiny-skia (CPU) window",
+    "idle_cpu_pct": 0.0,
+    "idle_wakeups_per_s": 0.0,
+    "motion_cpu_pct": 0.7033200493178814,
+    "motion_wakeups_per_s": 52.7490036988411,
+    "runs": 3
+  }
+]

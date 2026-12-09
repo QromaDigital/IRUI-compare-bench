@@ -106,6 +106,14 @@ mod irui_bench {
             self.app.model.tick.set(self.tick);
             self.app.frame(&FrameInput::default());
         }
+        /// Tick frame that repaints the whole window, like a framework
+        /// without damage tracking.
+        pub fn full_repaint_frame(&mut self) {
+            self.tick += 1;
+            self.app.model.tick.set(self.tick);
+            self.app.request_repaint(ROOT_ID);
+            self.app.frame(&FrameInput::default());
+        }
         pub fn idle_frame(&mut self) {
             self.app.frame(&FrameInput::default());
         }
@@ -325,6 +333,9 @@ fn main() {
     let f_tick = bench("irui  tick frame (full pipeline + CPU paint)", || {
         fus.tick_frame()
     });
+    let f_full = bench("irui  tick frame, whole window repainted", || {
+        fus.full_repaint_frame()
+    });
     let f_idle = bench("irui  idle frame (identical -> skipped)", || {
         fus.idle_frame()
     });
@@ -372,4 +383,8 @@ fn main() {
     println!("  iced whole frame / irui: {:.2}x", i_whole / f_tick);
     println!("  slint software / irui   : {:.2}x", s_tick / f_tick);
     println!("  irui idle / irui tick: {:.3}x", f_idle / f_tick);
+    println!(
+        "  iced whole frame / irui whole-window repaint: {:.2}x",
+        i_whole / f_full
+    );
 }

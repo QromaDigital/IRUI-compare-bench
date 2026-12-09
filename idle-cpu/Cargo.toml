@@ -1,0 +1,17 @@
+[package]
+name = "idle-cpu"
+version = "0.1.0"
+edition = "2021"
+description = "Idle CPU of the same windowed program in IRUI, egui (eframe) and Iced."
+license = "MIT OR Apache-2.0"
+publish = false
+
+[dependencies]
+irui = { git = "https://github.com/QromaDigital/IRUI-ImmediateRenderingUserInterface", rev = "bc1256a8c769c210cf774a401c1dfcb06dc5ef1f", features = ["window", "softbuffer"] }
+eframe = { version = "0.38", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }
+iced = { version = "0.14", default-features = false, features = ["tiny-skia", "thread-pool", "x11", "wayland"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
