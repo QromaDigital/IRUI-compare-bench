@@ -331,6 +331,7 @@ dependencies = [
 [[package]]
 name = "irui"
 version = "0.1.1"
+source = "git+https://github.com/QromaDigital/IRUI-ImmediateRenderingUserInterface?rev=5cf307a4bcc23cb9d321b1c281826ab1f91cdf15#5cf307a4bcc23cb9d321b1c281826ab1f91cdf15"
 dependencies = [
  "irui-backend-cpu",
  "irui-backend-gpu",
@@ -343,6 +344,7 @@ dependencies = [
 [[package]]
 name = "irui-backend-cpu"
 version = "0.1.1"
+source = "git+https://github.com/QromaDigital/IRUI-ImmediateRenderingUserInterface?rev=5cf307a4bcc23cb9d321b1c281826ab1f91cdf15#5cf307a4bcc23cb9d321b1c281826ab1f91cdf15"
 dependencies = [
  "irui-core",
  "irui-frontends",
@@ -352,6 +354,7 @@ dependencies = [
 [[package]]
 name = "irui-backend-gpu"
 version = "0.1.1"
+source = "git+https://github.com/QromaDigital/IRUI-ImmediateRenderingUserInterface?rev=5cf307a4bcc23cb9d321b1c281826ab1f91cdf15#5cf307a4bcc23cb9d321b1c281826ab1f91cdf15"
 dependencies = [
  "irui-core",
  "irui-frontends",
@@ -361,6 +364,7 @@ dependencies = [
 [[package]]
 name = "irui-backend-tui"
 version = "0.1.1"
+source = "git+https://github.com/QromaDigital/IRUI-ImmediateRenderingUserInterface?rev=5cf307a4bcc23cb9d321b1c281826ab1f91cdf15#5cf307a4bcc23cb9d321b1c281826ab1f91cdf15"
 dependencies = [
  "irui-core",
  "irui-frontends",
@@ -370,6 +374,7 @@ dependencies = [
 [[package]]
 name = "irui-core"
 version = "0.1.1"
+source = "git+https://github.com/QromaDigital/IRUI-ImmediateRenderingUserInterface?rev=5cf307a4bcc23cb9d321b1c281826ab1f91cdf15#5cf307a4bcc23cb9d321b1c281826ab1f91cdf15"
 
 [[package]]
 name = "irui-fastframe-list-bench"
@@ -383,6 +388,7 @@ dependencies = [
 [[package]]
 name = "irui-frontends"
 version = "0.1.1"
+source = "git+https://github.com/QromaDigital/IRUI-ImmediateRenderingUserInterface?rev=5cf307a4bcc23cb9d321b1c281826ab1f91cdf15#5cf307a4bcc23cb9d321b1c281826ab1f91cdf15"
 dependencies = [
  "irui-core",
  "irui-layout",
@@ -391,6 +397,7 @@ dependencies = [
 [[package]]
 name = "irui-layout"
 version = "0.1.1"
+source = "git+https://github.com/QromaDigital/IRUI-ImmediateRenderingUserInterface?rev=5cf307a4bcc23cb9d321b1c281826ab1f91cdf15#5cf307a4bcc23cb9d321b1c281826ab1f91cdf15"
 dependencies = [
  "irui-core",
 ]

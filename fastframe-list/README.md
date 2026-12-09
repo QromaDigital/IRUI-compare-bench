@@ -3,7 +3,7 @@
 From the repository root:
 
 ```sh
-cargo run --release --locked --manifest-path compare-bench/fastframe-list/Cargo.toml
+cargo run --release --locked --manifest-path fastframe-list/Cargo.toml
 ```
 
 The benchmark is isolated from the library and pins Fastframe v0.20.0 by
@@ -31,8 +31,8 @@ Run this from the repository root with Valgrind installed. Build once,
 then collect one profile per framework:
 
 ```sh
-cargo build --release --locked --manifest-path compare-bench/fastframe-list/Cargo.toml
-bench=compare-bench/fastframe-list/target/release/irui-fastframe-list-bench
+cargo build --release --locked --manifest-path fastframe-list/Cargo.toml
+bench=fastframe-list/target/release/irui-fastframe-list-bench
 for framework in irui fastframe; do
   valgrind --tool=callgrind --collect-atstart=no \
     --toggle-collect='*count_frames*' --callgrind-out-file="list-$framework.callgrind" \

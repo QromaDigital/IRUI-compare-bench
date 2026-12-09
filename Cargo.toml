@@ -6,7 +6,7 @@ description = "Head-to-head frame-cost comparison: IRUI vs egui vs Iced, same 60
 license = "MIT OR Apache-2.0"
 
 [dependencies]
-irui = { path = ".." }
+irui = { git = "https://github.com/QromaDigital/IRUI-ImmediateRenderingUserInterface", rev = "5cf307a4bcc23cb9d321b1c281826ab1f91cdf15" }
 egui = "0.38"
 iced_core = "0.14"
 iced_graphics = { version = "0.14", features = ["fira-sans"] }

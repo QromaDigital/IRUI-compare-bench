@@ -4,7 +4,7 @@ Use Rust 1.100 or newer. The GPUI macro dependency uses the standard library's
 `str::trim_prefix` API. Run from the repository root:
 
 ```sh
-cargo run --locked --release --manifest-path compare-bench/gpui-list/Cargo.toml
+cargo run --locked --release --manifest-path gpui-list/Cargo.toml
 ```
 
 On Debian/Ubuntu, the GPUI headless test build needs development libraries
@@ -13,7 +13,7 @@ GPUI Pre 0.3.15 engine and its platform adapter directly, not GPUI Kit,
 and egui 0.38 directly, not Fastframe. It requires no display server or GPU.
 
 This standalone crate pins upstream commits for Cosmic Text, GIF, and TIFF and shares
-the workspace's Wayland scanner backport for quick-xml 0.42. The Linux GPUI
+IRUI's Wayland scanner backport (fetched from the pinned IRUI commit) for quick-xml 0.42. The Linux GPUI
 renderer uses the patched Cosmic Text API with automatic text direction. Cargo
 also records quick-xml 0.41 for optional XCB support, which the benchmark does
 not enable. Remove each pin or backport when a compatible crates.io release
