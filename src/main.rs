@@ -228,6 +228,8 @@ impl IcedBench {
             iced_core::Point::new(0.0, 0.0),
             iced_core::Size::new(900.0, 700.0),
         );
+        // Match Iced's runtime: keep renderer caches, not the previous frame's draw list.
+        iced_core::Renderer::reset(&mut self.renderer, viewport_rect);
         el.as_widget().draw(
             &self.tree,
             &mut self.renderer,
@@ -380,11 +382,54 @@ fn main() {
         "  iced view-build / irui: {:.2}x (iced excludes layout+paint)",
         i_view / f_tick
     );
-    println!("  iced whole frame / irui: {:.2}x", i_whole / f_tick);
     println!("  slint software / irui   : {:.2}x", s_tick / f_tick);
     println!("  irui idle / irui tick: {:.3}x", f_idle / f_tick);
     println!(
         "  iced whole frame / irui whole-window repaint: {:.2}x",
         i_whole / f_full
     );
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn draw_counts(bench: &mut IcedBench) -> (usize, usize) {
+        bench
+            .renderer
+            .layers()
+            .iter()
+            .fold((0, 0), |(quads, text), layer| {
+                (quads + layer.quads.len(), text + layer.text.len())
+            })
+    }
+
+    #[test]
+    fn iced_reused_renderer_matches_fresh_frames() {
+        let mut reused = IcedBench::new();
+        let mut first_counts = None;
+        let mut first_pixels = None;
+        let mut saw_changed_pixels = false;
+        let mut count_mismatches = 0;
+        let mut pixel_mismatches = 0;
+        for tick in 2551..=2650 {
+            reused.frame(tick);
+            let counts = draw_counts(&mut reused);
+            let mut fresh = IcedBench::new();
+            fresh.frame(tick);
+            let expected = draw_counts(&mut fresh);
+            assert!(expected.0 > 0 && expected.1 > 0, "expected text and quads");
+            assert_eq!(expected, *first_counts.get_or_insert(expected));
+            let initial = first_pixels.get_or_insert_with(|| fresh.pixmap.data().to_vec());
+            saw_changed_pixels |= initial.as_slice() != fresh.pixmap.data();
+            count_mismatches += usize::from(counts != expected);
+            pixel_mismatches += usize::from(reused.pixmap.data() != fresh.pixmap.data());
+            if [2551, 2552, 2570, 2650].contains(&tick) {
+                eprintln!("tick {tick}: recorded {counts:?}; fresh {expected:?}");
+            }
+        }
+        assert!(saw_changed_pixels, "tick label must change the output");
+        eprintln!("Of 100 frames, {count_mismatches} count mismatches and {pixel_mismatches} pixel mismatches");
+        assert_eq!((count_mismatches, pixel_mismatches), (0, 0));
+    }
 }
