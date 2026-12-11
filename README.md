@@ -29,15 +29,32 @@ Xeon @ 2.30 GHz, Linux, no GPU, Rust 1.97), IRUI at `bc1256a`, median of
 | IRUI: woken with nothing changed (view + hash, then skipped) | 13 |
 | egui: layout, shapes, tessellation (no rasterization) | 175 |
 | Iced: view-tree build only (lower bound) | 12 |
-| Iced: diff, layout, draw and tiny-skia paint of the whole window | 38,120 |
 | Slint: software render to a buffer | 142 |
 
-These rows do different amounts of work, so compare them with care. The
-like-for-like pairs are IRUI's whole-window repaint against Iced's whole
-frame (both paint every pixel on the CPU), and IRUI's damage-tracked frame
-against egui's (neither rasterizes the full window). Iced's whole-frame
-number is far above the others and we have not profiled why; treat it as
-this harness's measurement, not a verdict on Iced.
+These rows do different amounts of work. In particular, egui excludes
+rasterization. The original Iced full-window result (38,120 µs) is invalid:
+the harness kept recording onto the previous frame's draw list.
+
+### Iced forced full repaint: corrected rerun
+
+The corrected harness resets recording before each widget draw, as Iced's
+[runtime does](https://github.com/iced-rs/iced/blob/0.14.0/runtime/src/user_interface.rs#L482-L494).
+The test checks every pixel and the quad/text counts for all 100 benchmark
+ticks against a fresh renderer of the same tick. Only the full-frame Iced
+path changed; the real-window harness is separate.
+
+| Same-machine rerun | µs/frame (median) |
+| --- | ---: |
+| Iced, before correcting the draw-list accumulation (invalid) | 36,206.5 |
+| Iced, forced full-viewport tiny-skia repaint after the correction | 707.2 |
+| IRUI, forced full-viewport repaint in the corrected run | 303.1 |
+
+Debian 13, AMD EPYC 9V74, Rust 1.100.1, release with the same lockfile and
+CPU affinity. Five fresh processes per version, alternating order. The
+Iced row uses 10 warmup frames and the median of three 30-frame means in
+each process. The forced repaint does not represent Iced's native
+window compositor, which can track damage; neither row measures
+window presentation, and the frameworks use different widget styles.
 
 ## Patched dependencies
 
