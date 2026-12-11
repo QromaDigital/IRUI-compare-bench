@@ -13,8 +13,9 @@ window) built three times:
 process's CPU time and voluntary context switches (all threads) from `/proc`:
 
 - **idle**: nobody touches the window for 10 s;
-- **pointer motion**: `xdotool` moves the pointer over empty space inside
-  the window 60 times a second for 5 s. Nothing in any app changes.
+- **pointer motion**: the default run sends 300 `xdotool` moves over empty space
+  inside the window. The target is 60 moves/s for 5 s, but process launch and
+  scheduling affect the actual rate and duration. Nothing in any app changes.
 
 ```sh
 cargo build --release --locked
@@ -27,7 +28,9 @@ Needs Linux, X11 (or Xvfb) and `xdotool`.
 
 Linux, Xvfb, 4-core Intel Xeon @ 2.30 GHz cloud VM, no GPU (egui's OpenGL runs
 on Mesa 25.2 llvmpipe), Rust 1.97, 2026-12-09. Median of 3 runs. CPU is percent
-of one core. Raw numbers: [`results-linux-xvfb.json`](results-linux-xvfb.json).
+of one core. The harness divides by measured elapsed time; the saved results
+report CPU and context-switch rates, not the achieved pointer cadence.
+Raw numbers: [`results-linux-xvfb.json`](results-linux-xvfb.json).
 
 | Framework | Idle CPU | Idle wakeups/s | Pointer-motion CPU | Pointer-motion wakeups/s |
 | --- | ---: | ---: | ---: | ---: |
