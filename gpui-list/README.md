@@ -12,10 +12,26 @@ such as `libfontconfig-dev` and `libxkbcommon-dev`. The benchmark uses the
 GPUI Pre 0.3.15 engine and its platform adapter directly, not GPUI Kit,
 and egui 0.38 directly, not Fastframe. It requires no display server or GPU.
 
-This standalone crate pins upstream commits for Cosmic Text, GIF, and TIFF and shares
-IRUI's Wayland scanner backport (fetched from the pinned IRUI commit) for quick-xml 0.42. The Linux GPUI
-renderer uses the patched Cosmic Text API with automatic text direction. Cargo
-also records quick-xml 0.41 for optional XCB support, which the benchmark does
+On Linux, run the exact same fixture against the official [GPUI 0.3.0
+release](https://docs.rs/crate/gpui/0.3.0) and its published Linux adapter:
+
+```sh
+cargo run --locked --release --manifest-path gpui-list/official/Cargo.toml
+```
+
+The default command retains the original GPUI Pre baseline. Both variants
+use their own headless platform text system and the same test-window draw
+path; neither presents pixels. The opt-in variant is Linux-only and builds the
+same `src/main.rs` with a separate lockfile. The official renderer expects
+the registry Cosmic Text 0.19.0 API, not the newer API in the legacy manifest's
+git pin. These runs compare their full locked stacks (including different
+text dependencies), not the effect of the GPUI engine alone.
+
+The original manifest pins upstream Cosmic Text, GIF, and TIFF commits. Both
+manifests share IRUI's Wayland scanner backport for quick-xml 0.42 and the GIF
+and TIFF pins. The original GPUI Pre Linux renderer uses the patched Cosmic
+Text API with automatic text direction. The original lockfile also records
+quick-xml 0.41 for optional XCB support, which the benchmark does
 not enable. Remove each pin or backport when a compatible crates.io release
 carries the dependency update, then rerun the viewport preflight.
 
