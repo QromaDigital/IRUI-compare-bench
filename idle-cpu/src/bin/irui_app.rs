@@ -10,9 +10,10 @@ struct Rows;
 impl Program for Rows {
     type Model = Option<usize>;
     type Msg = Msg;
-    fn update(m: &mut Option<usize>, msg: Msg) {
+    fn update(m: &mut Option<usize>, msg: Msg) -> Task<Msg> {
         let Msg::Open(i) = msg;
         *m = Some(i);
+        Task::none()
     }
     fn view(m: &mut Option<usize>, ui: &mut Ui<'_, Msg>) {
         ui.column(Style::default().padding_all(10.0).gap(4.0).grow(1.0), |ui| {
@@ -23,7 +24,7 @@ impl Program for Rows {
             for i in 0..60 {
                 ui.row(Style::default().gap(6.0), |ui| {
                     ui.label(&format!("row {i}"));
-                    ui.button_msg("open", Msg::Open(i));
+                    ui.add(Button::new("open").on_press(Msg::Open(i)));
                     ui.label("ready");
                 });
             }

@@ -59,7 +59,9 @@ mod irui_bench {
     impl Program for App60 {
         type Model = Model;
         type Msg = Msg;
-        fn update(_m: &mut Model, _msg: Msg) {}
+        fn update(_m: &mut Model, _msg: Msg) -> Task<Msg> {
+            Task::none()
+        }
         fn view(m: &mut Model, ui: &mut Ui<'_, Msg>) {
             let t = m.tick.get();
             ui.column(

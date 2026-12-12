@@ -28,7 +28,9 @@ impl irui::Program for IruiList {
     type Model = usize;
     type Msg = ();
 
-    fn update(_: &mut usize, _: ()) {}
+    fn update(_: &mut usize, _: ()) -> irui::Task<()> {
+        irui::Task::none()
+    }
 
     fn view(first: &mut usize, ui: &mut irui::Ui<'_, ()>) {
         // The gallery's fixed-height window displays only the current slice.

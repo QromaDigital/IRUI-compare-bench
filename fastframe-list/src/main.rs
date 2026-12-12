@@ -18,7 +18,9 @@ impl irui::Program for List {
     type Model = Model;
     type Msg = ();
 
-    fn update(_: &mut Model, _: ()) {}
+    fn update(_: &mut Model, _: ()) -> irui::Task<()> {
+        irui::Task::none()
+    }
 
     fn view(model: &mut Model, ui: &mut irui::Ui<'_, ()>) {
         model.built = 0;

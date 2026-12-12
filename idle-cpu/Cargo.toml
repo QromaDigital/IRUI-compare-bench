@@ -7,7 +7,7 @@ license = "MIT OR Apache-2.0"
 publish = false
 
 [dependencies]
-irui = { git = "https://github.com/QromaDigital/IRUI-ImmediateRenderingUserInterface", rev = "bc1256a8c769c210cf774a401c1dfcb06dc5ef1f", features = ["window", "softbuffer"] }
+irui = { version = "0.2.0", default-features = false, features = ["window", "softbuffer"] }
 eframe = { version = "0.38", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }
 iced = { version = "0.14", default-features = false, features = ["tiny-skia", "thread-pool", "x11", "wayland"] }
 

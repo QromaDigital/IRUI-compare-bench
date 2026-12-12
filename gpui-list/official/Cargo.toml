@@ -10,7 +10,7 @@ name = "irui-official-gpui-list-bench"
 path = "../src/main.rs"
 
 [dependencies]
-irui = { git = "https://github.com/QromaDigital/IRUI-ImmediateRenderingUserInterface", rev = "5cf307a4bcc23cb9d321b1c281826ab1f91cdf15", features = ["shaped-text"] }
+irui = { version = "0.2.0", default-features = false, features = ["shaped-text"] }
 egui = { version = "=0.38.0", features = ["default_fonts"] }
 gpui = { version = "=0.3.0", default-features = false, features = ["test-support"] }
 gpui-platform = { package = "gpui_platform_linux", version = "=0.3.0", default-features = false, features = ["wayland"] }
@@ -28,7 +28,7 @@ gif = { git = "https://github.com/image-rs/image-gif.git", rev = "e60e4dd7708cc5
 tiff = { git = "https://github.com/image-rs/image-tiff.git", rev = "0fdf1e05021983061f3a1029adfd1ace147c7dc6" }
 
 # AIKIDO-2026-173392: use the upstream Wayland scanner migration to quick-xml 0.42.
-wayland-scanner = { git = "https://github.com/QromaDigital/IRUI-ImmediateRenderingUserInterface", rev = "5cf307a4bcc23cb9d321b1c281826ab1f91cdf15" }
+wayland-scanner = { git = "https://github.com/QromaDigital/IRUI-ImmediateRenderingUserInterface", tag = "v0.2.0" }
 
 # Keep these compatibility patches local to the standalone benchmark.
 image = { path = "../vendor/image" }

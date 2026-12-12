@@ -330,8 +330,9 @@ dependencies = [
 
 [[package]]
 name = "irui"
-version = "0.1.1"
-source = "git+https://github.com/QromaDigital/IRUI-ImmediateRenderingUserInterface?rev=5cf307a4bcc23cb9d321b1c281826ab1f91cdf15#5cf307a4bcc23cb9d321b1c281826ab1f91cdf15"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0bfa7afb9cda18a3fbd3f2bc2f0b221e9417425efdaf622a58fe5066a9163dd7"
 dependencies = [
  "irui-backend-cpu",
  "irui-backend-gpu",
@@ -343,28 +344,29 @@ dependencies = [
 
 [[package]]
 name = "irui-backend-cpu"
-version = "0.1.1"
-source = "git+https://github.com/QromaDigital/IRUI-ImmediateRenderingUserInterface?rev=5cf307a4bcc23cb9d321b1c281826ab1f91cdf15#5cf307a4bcc23cb9d321b1c281826ab1f91cdf15"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8b42cb04afe9b4731ec7264cbc9a28a5f73e61985d4d74ed3061dbbde1912e46"
 dependencies = [
  "irui-core",
  "irui-frontends",
- "irui-layout",
 ]
 
 [[package]]
 name = "irui-backend-gpu"
-version = "0.1.1"
-source = "git+https://github.com/QromaDigital/IRUI-ImmediateRenderingUserInterface?rev=5cf307a4bcc23cb9d321b1c281826ab1f91cdf15#5cf307a4bcc23cb9d321b1c281826ab1f91cdf15"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "17f7edc8a3ac82bb9888b736ccdcb79325628d965720180e7e90f5e9c6a8939b"
 dependencies = [
  "irui-core",
  "irui-frontends",
- "irui-layout",
 ]
 
 [[package]]
 name = "irui-backend-tui"
-version = "0.1.1"
-source = "git+https://github.com/QromaDigital/IRUI-ImmediateRenderingUserInterface?rev=5cf307a4bcc23cb9d321b1c281826ab1f91cdf15#5cf307a4bcc23cb9d321b1c281826ab1f91cdf15"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e307b77dcb45fc33fa2a44fe8602d8e6b466255207ed72727d888ecd92f4d931"
 dependencies = [
  "irui-core",
  "irui-frontends",
@@ -373,8 +375,9 @@ dependencies = [
 
 [[package]]
 name = "irui-core"
-version = "0.1.1"
-source = "git+https://github.com/QromaDigital/IRUI-ImmediateRenderingUserInterface?rev=5cf307a4bcc23cb9d321b1c281826ab1f91cdf15#5cf307a4bcc23cb9d321b1c281826ab1f91cdf15"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "03ed0a16e4b55cfbca744c07be017636e8557966d6a86bd02b41d9697b893bf7"
 
 [[package]]
 name = "irui-fastframe-list-bench"
@@ -387,8 +390,9 @@ dependencies = [
 
 [[package]]
 name = "irui-frontends"
-version = "0.1.1"
-source = "git+https://github.com/QromaDigital/IRUI-ImmediateRenderingUserInterface?rev=5cf307a4bcc23cb9d321b1c281826ab1f91cdf15#5cf307a4bcc23cb9d321b1c281826ab1f91cdf15"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dae2feada4724e162af90e0bf837b0c5b5d900379ac68eb88b48a4e603df22c9"
 dependencies = [
  "irui-core",
  "irui-layout",
@@ -396,8 +400,9 @@ dependencies = [
 
 [[package]]
 name = "irui-layout"
-version = "0.1.1"
-source = "git+https://github.com/QromaDigital/IRUI-ImmediateRenderingUserInterface?rev=5cf307a4bcc23cb9d321b1c281826ab1f91cdf15#5cf307a4bcc23cb9d321b1c281826ab1f91cdf15"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c8655dffe728e08fc978b54e3a1a9fee8c4418cdad978a0a09e4603ca251c5d0"
 dependencies = [
  "irui-core",
 ]
