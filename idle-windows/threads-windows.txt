@@ -1,0 +1,10 @@
+IRUI, GPU (wgpu) 
+  nvoglv64.dll: 1.81 ms per second
+  nvwgf2umx.dll: 1.27 ms per second
+  irui_app.exe: 0.00 ms per second
+IRUI, GPU (wgpu) {'VK_LOADER_DRIVERS_DISABLE': '*'}
+  nvwgf2umx.dll: 1.45 ms per second
+  irui_app.exe: 0.00 ms per second
+Slint, GPU (FemtoVG, OpenGL) 
+  nvoglv64.dll: 0.34 ms per second
+  slint_app.exe: 0.12 ms per second

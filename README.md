@@ -11,9 +11,10 @@ crates they need never touch IRUI's own build.
 | [fastframe-list](fastframe-list/README.md) | IRUI and Fastframe fixed-height virtual list preparation | `cargo run --release --locked --manifest-path fastframe-list/Cargo.toml` |
 | [gpui-list](gpui-list/README.md) | IRUI, GPUI and egui scrolling list preparation | `cargo run --release --locked --manifest-path gpui-list/Cargo.toml` |
 | [idle-cpu](idle-cpu/README.md) | IRUI, egui and Iced CPU use in real windows, idle and under pointer motion | `xvfb-run -a python3 idle-cpu/measure.py` (after `cargo build --release --locked --manifest-path idle-cpu/Cargo.toml`) |
+| [idle-windows](idle-windows/README.md) | IRUI and Slint CPU use in real Windows windows, idle, ticking and under pointer motion | `python idle-windows/measure.py` (after `cargo build --release --locked --manifest-path idle-windows/Cargo.toml`) |
 
 Each harness is its own Cargo project with its own lockfile. All harnesses
-currently depend on published `irui = "0.2.0"` from crates.io (with
+except `idle-windows` (`0.2.3`) depend on published `irui = "0.2.0"` from crates.io (with
 `default-features = false` plus only the features each harness needs). See the
 [IRUI benchmark methodology and published results](https://github.com/QromaDigital/IRUI-ImmediateRenderingUserInterface/blob/main/docs/benchmarks/README.md)
 for the 0.2.0 numbers and raw trial tables. `gpui-list` and

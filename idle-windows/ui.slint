@@ -1,0 +1,32 @@
+export component Bench inherits Window {
+    in property <int> tick;
+    in-out property <int> opened: -1;
+    title: "idle-bench";
+    preferred-width: 900px;
+    preferred-height: 700px;
+    min-height: 0px;
+    background: #16161e;
+    // Outside a layout, so 60 rows run off the bottom instead of making the window taller.
+    Rectangle { width: 100%; height: 100%; clip: true; VerticalLayout {
+        height: self.preferred-height;
+        y: 0;
+        padding: 10px;
+        spacing: 4px;
+        alignment: start;
+        Text {
+            text: root.opened >= 0 ? "opened row " + root.opened : "tick " + root.tick;
+            color: #e6e6eb;
+        }
+        for i in 60: HorizontalLayout {
+            spacing: 6px;
+            alignment: start;
+            Text { text: "row " + i; color: #e6e6eb; }
+            Rectangle {
+                background: touch.has-hover ? #4a9cff : #2e8bff;
+                Text { text: "open"; color: white; }
+                touch := TouchArea { clicked => { root.opened = i; } }
+            }
+            Text { text: "ready"; color: #e6e6eb; }
+        }
+    } }
+}

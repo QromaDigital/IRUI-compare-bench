@@ -1,0 +1,21 @@
+[package]
+name = "idle-windows"
+version = "0.1.0"
+edition = "2021"
+description = "CPU and GPU use of the same windowed program in IRUI and Slint on Windows."
+license = "MIT OR Apache-2.0"
+publish = false
+
+[dependencies]
+irui = { version = "=0.2.3", features = ["softbuffer"] }
+slint = { version = "=1.19.1", default-features = false, features = ["std", "compat-1-18", "accessibility", "backend-winit", "renderer-software", "renderer-femtovg"] }
+
+[build-dependencies]
+slint-build = "=1.19.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+[workspace]
